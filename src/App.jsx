@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import BlagueAleatoire from './components/BlagueAleatoire';
+import RechercheRecettes from './components/RechercheRecettes';
 
 function App() {
     const [nomUtilisateur, setNomUtilisateur] = useState('Visiteur');
@@ -33,6 +35,8 @@ function App() {
                     onChange={(event) => setNomUtilisateur(event.target.value)}
                 />
             </div>
+            <BlagueAleatoire />
+            <RechercheRecettes />
         </main>
     );
 }
