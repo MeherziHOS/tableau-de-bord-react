@@ -133,6 +133,19 @@ a {
     border-bottom: 1px solid var(--couleur-bordure);
 }
 
+.navbar a {
+    text-decoration: none;
+    color: #666;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+.navbar a.active {
+    color: #4f46e5;
+    background-color: #eef2ff;
+    font-weight: bold;
+}
+
 .navbar-brand {
     margin: 0;
     font-weight: 700;
