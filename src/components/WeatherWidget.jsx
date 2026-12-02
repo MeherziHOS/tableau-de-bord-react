@@ -1,70 +1,32 @@
-import { useEffect, useState } from 'react';
+import useFetch from '../hooks/useFetch.js';
 
-function WeatherWidget({ latitude, longitude, ville }) {
-    const [meteo, setMeteo] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [erreur, setErreur] = useState(null);
+function WeatherWidget() {
+    const params = new URLSearchParams({
+        latitude: 48.8566,
+        longitude: 2.3522,
+        current: 'temperature_2m,weather_code,wind_speed_10m',
+        timezone: 'auto',
+    });
 
-    useEffect(() => {
-        let ignore = false;
+    const adresse = `https://api.open-meteo.com/v1/forecast?${params}`;
 
-        async function chargerMeteo() {
-            setLoading(true);
-            setErreur(null);
+    const { data, loading, error } = useFetch(adresse);
 
-            const params = new URLSearchParams({
-                latitude: latitude,
-                longitude: longitude,
-                current: 'temperature_2m,weather_code,wind_speed_10m',
-                timezone: 'auto',
-            });
+    if (loading) {
+        return <p>Chargement de la météo...</p>;
+    }
 
-            try {
-                const reponse = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
-                if (!reponse.ok) {
-                    throw new Error(`Erreur HTTP : ${reponse.status}`);
-                }
-                const donnees = await reponse.json();
-                if (!ignore) setMeteo(donnees.current);
-            } catch (erreur) {
-                if (!ignore) setErreur(erreur.message);
-            } finally {
-                if (!ignore) setLoading(false);
-            }
-        }
-        chargerMeteo();
-        return () => {
-            ignore = true;
-        };
-    }, [latitude, longitude]);
-
-    if (loading) return <p>Chargement de la meteo ...</p>;
-
-    if (erreur) {
-        return (
-            <section>
-                <p>Erreur : {erreur}</p>
-                <button type="button" onClick={() => setMeteo(setMeteo)}>
-                    Recommencer la recherche
-                </button>
-            </section>
-        );
+    if (error) {
+        return <p>Erreur : {error}</p>;
     }
 
     return (
         <section className="card">
-            <h2>Météo à {ville} :</h2>
-            {loading && <p role="status">⏳ Chargement de la météo…</p>}
+            <h2>Météo à Paris :</h2>
 
-            {!loading && erreur && <p role="alert">❌ Erreur : {erreur}</p>}
+            <h1>{data.current.temperature_2m} °C</h1>
 
-            {!loading && !erreur && meteo && (
-                <>
-                    <p className="temperature">{Math.round(meteo.temperature_2m)} °C</p>
-
-                    <p>Vent : {meteo.wind_speed_10m} km/h</p>
-                </>
-            )}
+            <p>Vent : {data.current.wind_speed_10m} km/h</p>
 
             <p>
                 Données météo : <a href="https://open-meteo.com/">Open-Meteo.com</a>

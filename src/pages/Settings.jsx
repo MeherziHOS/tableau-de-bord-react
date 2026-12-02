@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import useTheme from '../hooks/useTheme.js';
 import ThemeToggle from '../components/ThemeToggle.jsx';
+import useLocalStorage from '../hooks/useLocalStorage.js';
 
 function Settings() {
-    const [nomUtilisateur, SetNomUtilisateur] = useState('Visiteur');
+    const [nomUtilisateur, setNomUtilisateur] = useLocalStorage('prenom', 'Visiteur');
     const { theme } = useTheme();
 
     return (
@@ -26,7 +26,7 @@ function Settings() {
                     type="text"
                     id="prenom"
                     value={nomUtilisateur}
-                    onChange={(event) => SetNomUtilisateur(event.target.value)}
+                    onChange={(event) => setNomUtilisateur(event.target.value)}
                 />
             </div>
         </div>
