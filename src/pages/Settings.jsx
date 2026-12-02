@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import useTheme from '../hooks/useTheme.js';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 
 function Settings() {
     const [nomUtilisateur, SetNomUtilisateur] = useState('Visiteur');
+    const { theme } = useTheme();
 
     return (
         <div>
@@ -10,6 +13,14 @@ function Settings() {
 
             <div className="form-field">
                 <label htmlFor="prenom">Votre prénom</label>
+
+                <section className="card">
+                    <h2>Apparence</h2>
+
+                    <p>Thème actuel : {theme === 'light' ? 'Clair' : 'Sombre'}</p>
+
+                    <ThemeToggle />
+                </section>
 
                 <input
                     type="text"
