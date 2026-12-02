@@ -1,12 +1,14 @@
 import { Link, useParams, useNavigate } from 'react-router';
-import taches from '../data/taches';
+import useTasks from '../hooks/useTasks.js';
 
 function TaskDetail() {
     const { id } = useParams();
     const navigate = useNavigate();
+    const { state, dispatch } = useTasks();
 
-    const tache = taches.find((t) => t.id === Number(id));
+    const tache = state.tasks.find((t) => t.id === Number(id));
 
+    // Tâche introuvable
     if (!tache) {
         return (
             <section>
@@ -21,11 +23,21 @@ function TaskDetail() {
         );
     }
 
+    // Supprimer puis revenir à la liste
+    function handleSupprimer() {
+        dispatch({
+            type: 'SUPPRIMER',
+            payload: tache.id,
+        });
+
+        navigate('/tasks');
+    }
+
     return (
         <section>
             <title>{`${tache.titre} – Mon tableau de bord`}</title>
 
-            <button type="button" onClick={() => navigate(-1)}>
+            <button type="button" className="btn" onClick={() => navigate(-1)}>
                 ← Retour
             </button>
 
@@ -37,6 +49,23 @@ function TaskDetail() {
                 </span>
 
                 <p>{tache.description}</p>
+
+                <button
+                    type="button"
+                    className="btn"
+                    onClick={() =>
+                        dispatch({
+                            type: 'COMPLETER',
+                            payload: tache.id,
+                        })
+                    }
+                >
+                    {tache.done ? 'Marquer comme à faire' : 'Marquer comme terminée'}
+                </button>
+
+                <button type="button" className="btn" onClick={handleSupprimer}>
+                    Supprimer la tâche
+                </button>
             </div>
         </section>
     );
