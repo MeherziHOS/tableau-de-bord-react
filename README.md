@@ -1,16 +1,72 @@
-# React + Vite
+# Mon tableau de bord React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Présentation
 
-Currently, two official plugins are available:
+Application réalisée dans le cadre de ma formation Conceptrice Développeuse d'Applications (CDA) à l'AFPA.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Ce projet permet de mettre en pratique les concepts avancés de React à travers un tableau de bord interactif.
 
-## React Compiler
+## Fonctionnalités
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Tableau de bord personnalisé.
+- Affichage de la météo avec l'API Open-Meteo.
+- Gestion des tâches : ajout, suppression, modification du statut et filtrage.
+- Consultation du détail des tâches.
+- Gestion des notes personnelles.
+- Mode clair et sombre.
+- Sauvegarde des données dans le localStorage.
+- Validation des formulaires et accessibilité.
+- Navigation dynamique et page 404.
+- Chargement différé des pages.
 
-## Expanding the ESLint configuration
+## Technologies utilisées
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React
+- JavaScript
+- HTML5 / CSS3
+- React Router
+- Vite
+- Node.js 24
+- ESLint et Prettier
+- Git et GitHub
+- GitHub Actions et GitHub Pages
+
+## Concepts React abordés
+
+- useState
+- useEffect
+- useContext
+- useReducer
+- useParams
+- useNavigate
+- Custom hooks
+- React.lazy et Suspense
+- Architecture et séparation des responsabilités
+
+## Installation
+
+```bash
+npm install
+npm run dev
+```
+
+## Vérification et compilation
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+## Déploiement
+
+La publication est automatisée avec GitHub Actions à chaque push sur la branche main.
+
+## Liens du projet
+
+- Dépôt GitHub : https://github.com/MeherziHOS/tableau-de-bord-react
+- Site en ligne : https://meherzihos.github.io/tableau-de-bord-react/
+
+## Source des données météo
+
+Open-Meteo — https://open-meteo.com/
