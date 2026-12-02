@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router';
 import Navbar from './Navbar';
+import { Suspense } from 'react';
 
 function Layout() {
     return (
@@ -7,7 +8,15 @@ function Layout() {
             <Navbar />
 
             <main className="app-content">
-                <Outlet />
+                <Suspense
+                    fallback={
+                        <p className="page-loader" role="status">
+                            Chargement de la page…
+                        </p>
+                    }
+                >
+                    <Outlet />
+                </Suspense>
             </main>
 
             <footer className="app-footer">

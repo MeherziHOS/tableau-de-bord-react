@@ -1,30 +1,22 @@
 import useFetch from '../hooks/useFetch.js';
+import { construireUrlMeteo, decrireMeteo } from '../services/api.js';
 
-function WeatherWidget() {
-    const params = new URLSearchParams({
-        latitude: 48.8566,
-        longitude: 2.3522,
-        current: 'temperature_2m,weather_code,wind_speed_10m',
-        timezone: 'auto',
-    });
+function WeatherWidget({ latitude, longitude, ville }) {
+    const { data, loading, error } = useFetch(construireUrlMeteo(latitude, longitude));
 
-    const adresse = `https://api.open-meteo.com/v1/forecast?${params}`;
+    if (loading) return <p>Chargement...</p>;
 
-    const { data, loading, error } = useFetch(adresse);
+    if (error) return <p>Erreur : {error}</p>;
 
-    if (loading) {
-        return <p>Chargement de la météo...</p>;
-    }
-
-    if (error) {
-        return <p>Erreur : {error}</p>;
-    }
+    if (!data?.current) return <p>Météo indisponible</p>;
 
     return (
         <section className="card">
-            <h2>Météo à Paris :</h2>
+            <h2>Météo à {ville} :</h2>
 
-            <h1>{data.current.temperature_2m} °C</h1>
+            <p className="weather-temp">{data.current.temperature_2m} °C</p>
+
+            <p>{decrireMeteo(data.current.weather_code)}</p>
 
             <p>Vent : {data.current.wind_speed_10m} km/h</p>
 
